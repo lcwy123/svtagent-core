@@ -1,0 +1,79 @@
+[project]
+name = "svtagent"
+version = "0.14.0rc3"
+description = "Python agent framework with tool approval, sessions, MCP and offline evaluations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["agents", "tools", "mcp", "approvals"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# 单一形态：适配器/多模态/MCP/观测全部随包内置，不再设 extras（0.2.0 起破格：extras 移除）
+dependencies = [
+    "pydantic>=2.0",
+    "anthropic>=2",
+    "openai>=1.66.3",
+    # 早期 1.x 缺少 HTTP 接口或依赖 Pydantic 已移除的内部函数。
+    "mcp>=1.22.0,<3",
+    # 多模态自动缩图（超 5MB 的图片发送前自动降采样；缺失则降级为占位文本）
+    "pillow>=10",
+    # web_fetch 的 CA 证书包：macOS 系统证书路径缺 CDN 中间证书（Cloudflare
+    # 等），验证必失败——有 certifi 就用（web.py 回退默认路径）
+    "certifi>=2024",
+    # .env 解析标准（envfile.py 委托它：多行值/BOM/行内注释/插值对齐业界，
+    # 本模块只保留「不覆盖已有变量」纪律）；纯 Python 零传递依赖
+    "python-dotenv>=1.0",
+
+    # OTel 观测（OTelBridge；仅 api，SDK/导出器由使用方配置）
+    "opentelemetry-api>=1.28",
+]
+
+[project.urls]
+Repository = "https://github.com/lcwy123/svtagent-core"
+Documentation = "https://github.com/lcwy123/svtagent-core/blob/main/README.md"
+Issues = "https://github.com/lcwy123/svtagent-core/issues"
+Changelog = "https://github.com/lcwy123/svtagent-core/blob/main/CHANGELOG.md"
+Security = "https://github.com/lcwy123/svtagent-core/blob/main/SECURITY.md"
+
+[project.scripts]
+svtagent = "svtagent.cli:main"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["svtagent"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["svtagent", "examples", "tests", "docs", "README.md", "CHANGELOG.md",
+                "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", ".editorconfig",
+                "LICENSE", "NOTICE", "pyproject.toml"]
+exclude = ["**/.svtagent", "**/.env*", "**/__pycache__", "**/.pytest_cache", "**/*.pyc"]
+
+[dependency-groups]
+dev = ["pytest>=8", "opentelemetry-sdk>=1.28"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["svtagent"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+check_untyped_defs = true
+warn_unused_ignores = true
+explicit_package_bases = true
+files = ["svtagent", "tests", "examples"]
+
+[tool.pydantic-mypy]
+init_typed = true
