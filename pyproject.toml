@@ -1,6 +1,6 @@
 [project]
 name = "svtagent"
-version = "0.14.0rc3"
+version = "0.14.0"
 description = "Python agent framework with tool approval, sessions, MCP and offline evaluations"
 readme = "README.md"
 requires-python = ">=3.11"

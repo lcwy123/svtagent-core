@@ -37,7 +37,7 @@ source .venv/bin/activate
 python -m pip install .
 ```
 
-如果已有安装包，也可以运行 `python -m pip install ./svtagent-0.14.0rc3-py3-none-any.whl`。
+如果已有安装包，也可以运行 `python -m pip install ./svtagent-0.14.0-py3-none-any.whl`。
 
 从源码安装后，可运行 `python examples/approval.py` 离线检查挂起、审批、写入和会话恢复，无需模型或密钥。示例脚本随源码提供，wheel 不包含脚本。成功时依次输出“等待审批，写入 0 次”和“模拟批准，写入 1 次”。
 

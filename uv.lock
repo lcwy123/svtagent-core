@@ -1097,7 +1097,7 @@ wheels = [
 
 [[package]]
 name = "svtagent"
-version = "0.14.0rc3"
+version = "0.14.0"
 source = { editable = "." }
 dependencies = [
     { name = "anthropic" },
